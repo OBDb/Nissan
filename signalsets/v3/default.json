@@ -59,8 +59,16 @@
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"21": "01"}, "freq": 30,
   "signals": [
-    {"id": "NISSAN_ODO_METER", "path": "Trips", "fmt": {"bix": 56, "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, meter group 1", "suggestedMetric": "odometer"},
-    {"id": "NISSAN_ODO",       "path": "Trips", "fmt": {"bix": 56, "len": 24, "max": 16777215, "unit": "miles"      }, "name": "Odometer",                "suggestedMetric": "odometer"}
+    {"id": "NISSAN_ODO_METER",           "path": "Trips",          "fmt": {"bix": 56,  "len": 24, "max": 16777215,                                                                   "unit": "kilometers" }, "name": "Odometer, meter group 1",                        "suggestedMetric": "odometer"},
+    {"id": "NISSAN_ODO",                 "path": "Trips",          "fmt": {"bix": 56,  "len": 24, "max": 16777215,                                                                   "unit": "miles"      }, "name": "Odometer",                                       "suggestedMetric": "odometer"},
+    {"id": "NISSAN_METER_RPM",           "path": "Movement",       "fmt": {"bix": 80,  "len": 16, "max": 8191.875,             "div": 8,                                             "unit": "rpm"        }, "name": "Engine speed, instrument cluster",               "suggestedMetric": "engineSpeed"},
+    {"id": "NISSAN_METER_ECT",           "path": "Engine",         "fmt": {"bix": 104, "len": 8,  "max": 215,      "min": -40,           "add": -40, "nullmin": -40,                 "unit": "celsius"    }, "name": "Engine coolant temperature, instrument cluster", "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "NISSAN_METER_ESP_OFF",       "path": "Control",        "fmt": {"bix": 129, "len": 1,  "max": 1,                                                                          "unit": "offon"      }, "name": "Stability control off indicator"},
+    {"id": "NISSAN_METER_DOOR",          "path": "Doors",          "fmt": {"bix": 132, "len": 1,  "max": 1,                                                                          "unit": "offon"      }, "name": "Door open indicator"},
+    {"id": "NISSAN_METER_BELT",          "path": "Seatbelts",      "fmt": {"bix": 260, "len": 1,  "max": 1,                                                                          "unit": "offon"      }, "name": "Driver belt reminder"},
+    {"id": "NISSAN_METER_AAT",           "path": "Climate",        "fmt": {"bix": 296, "len": 8,  "max": 215,      "min": -40,           "add": -40, "nullmin": -40,                 "unit": "celsius"    }, "name": "Outside temperature, instrument cluster",        "description": "Reads in °F on a car whose cluster is set to °F."},
+    {"id": "NISSAN_METER_CRUISE_MODE",   "path": "Cruise control", "fmt": {"bix": 496, "len": 8,  "max": 255,                                                                        "unit": "scalar"     }, "name": "Cruise and limiter mode code"},
+    {"id": "NISSAN_METER_CRUISE_TARGET", "path": "Cruise control", "fmt": {"bix": 504, "len": 8,  "max": 255,                                                        "nullmax": 254, "unit": "scalar"     }, "name": "Cruise target code"}
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E00"}, "freq": 0.25,
   "signals": [
@@ -77,11 +85,11 @@
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E04"}, "freq": 5,
   "signals": [
-    {"id": "NISSAN_METER_ECT", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Coolant temperature gauge", "suggestedMetric": "engineCoolantTemperature"}
+    {"id": "NISSAN_METER_ECT_V2", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Coolant temperature gauge", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E09"}, "freq": 5,
   "signals": [
-    {"id": "NISSAN_METER_AAT", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outside air temperature"}
+    {"id": "NISSAN_METER_AAT_V2", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outside air temperature"}
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E25"}, "freq": 15,
   "signals": [
@@ -404,14 +412,16 @@
   ]},
 { "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "01"}, "freq": 1,
   "signals": [
-    {"id": "NISSAN_HVBAT_VOLT_PRE18", "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 655,  "div": 100,               "unit": "volts"       }, "name": "High voltage battery voltage",  "suggestedMetric": "tractionBatteryVoltage"},
-    {"id": "NISSAN_HVBAT_VOLT",       "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 655,  "div": 100,               "unit": "volts"       }, "name": "High voltage battery voltage",  "suggestedMetric": "tractionBatteryVoltage"},
-    {"id": "NISSAN_HVBAT_SOC_PRE18",  "path": "Battery", "fmt": {"bix": 232, "len": 24, "max": 100,  "div": 10000,             "unit": "percent"     }, "name": "High voltage battery charge",   "suggestedMetric": "stateOfCharge"},
-    {"id": "NISSAN_HVBAT_SOC",        "path": "Battery", "fmt": {"bix": 248, "len": 24, "max": 100,  "div": 8190,  "add": -17, "unit": "percent"     }, "name": "High voltage battery charge",   "suggestedMetric": "stateOfCharge"},
-    {"id": "NISSAN_HVBAT_CAP_PRE18",  "path": "Battery", "fmt": {"bix": 264, "len": 24, "max": 1000, "div": 10000,             "unit": "ampereHours" }, "name": "High voltage battery capacity"},
-    {"id": "NISSAN_HVBAT_CAP",        "path": "Battery", "fmt": {"bix": 280, "len": 24, "max": 1000, "div": 10000,             "unit": "ampereHours" }, "name": "High voltage battery capacity"}
+    {"id": "NISSAN_HVBAT_VOLT_PRE18",  "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 655,  "div": 100,                                            "unit": "volts"       }, "name": "High voltage battery voltage",                 "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "NISSAN_HVBAT_VOLT",        "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 655,  "div": 100,                                            "unit": "volts"       }, "name": "High voltage battery voltage",                 "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "NISSAN_HVBAT_AUX_V_PRE18", "path": "Battery", "fmt": {"bix": 160, "len": 16, "max": 20,   "div": 1000,              "nullmin": 6, "nullmax": 20, "unit": "volts"       }, "name": "Low voltage supply at the battery controller", "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "NISSAN_HVBAT_AUX_V",       "path": "Battery", "fmt": {"bix": 160, "len": 16, "max": 20,   "div": 1000,              "nullmin": 6, "nullmax": 20, "unit": "volts"       }, "name": "Low voltage supply at the battery controller", "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "NISSAN_HVBAT_SOC_PRE18",   "path": "Battery", "fmt": {"bix": 232, "len": 24, "max": 100,  "div": 10000,                                          "unit": "percent"     }, "name": "High voltage battery charge",                  "suggestedMetric": "stateOfCharge"},
+    {"id": "NISSAN_HVBAT_SOC",         "path": "Battery", "fmt": {"bix": 248, "len": 24, "max": 100,  "div": 8190,  "add": -17,                              "unit": "percent"     }, "name": "High voltage battery charge",                  "suggestedMetric": "stateOfCharge"},
+    {"id": "NISSAN_HVBAT_CAP_PRE18",   "path": "Battery", "fmt": {"bix": 264, "len": 24, "max": 1000, "div": 10000,                                          "unit": "ampereHours" }, "name": "High voltage battery capacity"},
+    {"id": "NISSAN_HVBAT_CAP",         "path": "Battery", "fmt": {"bix": 280, "len": 24, "max": 1000, "div": 10000,                                          "unit": "ampereHours" }, "name": "High voltage battery capacity"}
   ]},
-{ "hdr": "79B", "rax": "7BB", "dbg": true, "cmd": {"21": "02"}, "freq": 30,
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "02"}, "freq": 30,
   "signals": [
     {"id": "NISSAN_HVBAT_CELL_1_V_V2",  "path": "Battery.Cells", "fmt": {             "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "HV battery cell 1 voltage"},
     {"id": "NISSAN_HVBAT_CELL_2_V_V2",  "path": "Battery.Cells", "fmt": {"bix": 16,   "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "HV battery cell 2 voltage"},
@@ -517,12 +527,16 @@
     {"id": "NISSAN_MAX_CELL_V", "path": "Battery", "fmt": {"bix": 80, "len": 16, "max": 4.5, "div": 1000, "unit": "volts" }, "name": "Maximum cell voltage"},
     {"id": "NISSAN_MIN_CELL_V", "path": "Battery", "fmt": {"bix": 96, "len": 16, "max": 4.5, "div": 1000, "unit": "volts" }, "name": "Minimum cell voltage"}
   ]},
-{ "hdr": "79B", "rax": "7BB", "dbg": true, "cmd": {"21": "04"}, "freq": 30,
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "04"}, "freq": 30,
   "signals": [
-    {"id": "NISSAN_HVBAT_PACK_1_T", "path": "Battery", "fmt": {"bix": 16, "len": 8, "max": 127, "min": -128, "sign": true, "unit": "celsius" }, "name": "HV battery pack 1 temperature"},
-    {"id": "NISSAN_HVBAT_PACK_2_T", "path": "Battery", "fmt": {"bix": 40, "len": 8, "max": 127, "min": -128, "sign": true, "unit": "celsius" }, "name": "HV battery pack 2 temperature"},
-    {"id": "NISSAN_HVBAT_PACK_4_T", "path": "Battery", "fmt": {"bix": 88, "len": 8, "max": 127, "min": -128, "sign": true, "unit": "celsius" }, "name": "HV battery pack 4 temperature"},
-    {"id": "NISSAN_HVBAT_PACK_5_T", "path": "Battery", "fmt": {"bix": 96, "len": 8, "max": 127, "min": -128, "sign": true, "unit": "celsius" }, "name": "HV battery pack 5 temperature"}
+    {"id": "NISSAN_HVBAT_THERM_1_RAW", "path": "Battery", "fmt": {           "len": 16, "max": 65535,                            "nullmax": 65535, "unit": "scalar"  }, "name": "Battery thermistor 1 raw value"},
+    {"id": "NISSAN_HVBAT_PACK_1_T",    "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 127,   "min": -128, "sign": true,                   "unit": "celsius" }, "name": "HV battery pack 1 temperature"},
+    {"id": "NISSAN_HVBAT_THERM_2_RAW", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 65535,                            "nullmax": 65535, "unit": "scalar"  }, "name": "Battery thermistor 2 raw value"},
+    {"id": "NISSAN_HVBAT_PACK_2_T",    "path": "Battery", "fmt": {"bix": 40, "len": 8,  "max": 127,   "min": -128, "sign": true,                   "unit": "celsius" }, "name": "HV battery pack 2 temperature"},
+    {"id": "NISSAN_HVBAT_THERM_3_RAW", "path": "Battery", "fmt": {"bix": 48, "len": 16, "max": 65535,                            "nullmax": 65535, "unit": "scalar"  }, "name": "Battery thermistor 3 raw value"},
+    {"id": "NISSAN_HVBAT_THERM_4_RAW", "path": "Battery", "fmt": {"bix": 72, "len": 16, "max": 65535,                            "nullmax": 65535, "unit": "scalar"  }, "name": "Battery thermistor 4 raw value"},
+    {"id": "NISSAN_HVBAT_PACK_4_T",    "path": "Battery", "fmt": {"bix": 88, "len": 8,  "max": 127,   "min": -128, "sign": true,                   "unit": "celsius" }, "name": "HV battery pack 4 temperature"},
+    {"id": "NISSAN_HVBAT_PACK_5_T",    "path": "Battery", "fmt": {"bix": 96, "len": 8,  "max": 127,   "min": -128, "sign": true,                   "unit": "celsius" }, "name": "HV battery pack 5 temperature"}
   ]},
 { "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "0C"}, "freq": 3600,
   "signals": [
@@ -530,7 +544,8 @@
   ]},
 { "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "61"}, "freq": 3600,
   "signals": [
-    {"id": "NISSAN_HVBAT_SOH", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 100, "div": 100, "unit": "percent" }, "name": "High voltage battery health", "suggestedMetric": "stateOfHealth", "description": "When the battery is new, its health should be ~100%."}
+    {"id": "NISSAN_HVBAT_HX",  "path": "Battery", "fmt": {           "len": 16, "max": 200, "div": 100, "nullmin": 0, "nullmax": 200, "unit": "percent" }, "name": "High voltage battery Hx index", "description": "Battery index reported by the controller. It can exceed 100%."},
+    {"id": "NISSAN_HVBAT_SOH", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 100, "div": 100,                               "unit": "percent" }, "name": "High voltage battery health",   "suggestedMetric": "stateOfHealth",                                             "description": "When the battery is new, its health should be ~100%."}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "69"}, "freq": 1,
   "signals": [
@@ -725,16 +740,29 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "C0", "dbg": true, "cmd": {"22": "122A"}, "freq": 5,
   "signals": [
-    {"id": "NISSAN_CRUISE_SET_VSS", "path": "Movement", "fmt": { "len": 16, "max": 3686.34375, "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Cruise control set speed"}
+    {"id": "NISSAN_CRUISE_SET_VSS", "path": "Movement", "fmt": { "len": 16, "max": 3686.34375, "mul": 9, "div": 160, "unit": "kilometersPerHour"   }, "name": "Cruise control set speed"},
+    {"id": "NISSAN_AIR_MASS",       "path": "Engine",   "fmt": { "len": 16, "max": 4095,                 "div": 16,  "unit": "milligramsPerStroke" }, "name": "Air mass per stroke"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "122B"}, "freq": 30,
   "signals": [
     {"id": "NISSAN_CC_S",         "path": "Cruise control", "fmt": { "len": 16, "max": 3686,  "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Cruise control set speed", "suggestedMetric": "cruiseSetSpeed"},
     {"id": "NISSAN_7E0_122B_RAW", "path": "Engine",         "fmt": { "len": 16, "max": 65535,                       "unit": "scalar"            }, "name": "Engine read 122B, raw"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1248"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_FUEL_P", "path": "Fuel", "fmt": { "len": 16, "max": 2896, "mul": 221, "div": 5000, "unit": "psi" }, "name": "Fuel pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "124E"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_IN_CAM_B2", "path": "Engine", "fmt": { "len": 16, "max": 16383.5, "min": -16384, "div": 2, "add": -16384, "unit": "degrees" }, "name": "Intake valve timing, bank 2"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1266"}, "freq": 5,
   "signals": [
     {"id": "NISSAN_VVT_OIL_T", "path": "Engine", "fmt": { "len": 16, "max": 1262, "min": -273, "mul": 3, "div": 128, "add": -273, "unit": "celsius" }, "name": "Variable valve timing oil temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "126C"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_IN_CAM_B1", "path": "Engine", "fmt": { "len": 16, "max": 16383.5, "min": -16384, "div": 2, "add": -16384, "unit": "degrees" }, "name": "Intake valve timing, bank 1"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1287"}, "freq": 0.25,
   "signals": [
@@ -813,6 +841,10 @@
   "signals": [
     {"id": "NISSAN_CRUISE_CTRL_SPD", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Cruise control/speed limiter buttons"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "2056"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_COMB_MODE", "path": "Engine", "fmt": {"bix": 4, "len": 4, "max": 15, "unit": "scalar" }, "name": "Combustion mode code"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2079"}, "freq": 0.25,
   "signals": [
     {"id": "NISSAN_PARKING_BRAKE",       "path": "Control",      "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "offon" }, "name": "Parking brake"},
@@ -863,9 +895,69 @@
   "signals": [
     {"id": "NISSAN_STARTER_WEAR_CNT", "path": "Engine", "fmt": {"bix": 40, "len": 24, "max": 16777215, "unit": "scalar" }, "name": "Starter wear counter"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "242C"}, "freq": 30,
+  "signals": [
+    {"id": "NISSAN_DPF_SOOT_V2", "path": "Emissions", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "scalar" }, "name": "Diesel particulate filter soot estimate", "description": "In grams."}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "2442"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_DPF_INLET_T", "path": "Emissions", "fmt": { "len": 16, "max": 6280.5, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Diesel particulate filter inlet temperature"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2C04"}, "freq": 1,
   "signals": [
     {"id": "NISSAN_GEARBOX_RAT", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Gearbox ratio"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "3006"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_EGR_T", "path": "Emissions", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Exhaust gas recirculation temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "300A"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_BARO", "path": "Engine", "fmt": { "len": 8, "max": 19.59, "mul": 121, "div": 1575, "unit": "psi" }, "name": "Ambient pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "3024"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_EXH_P", "path": "Emissions", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "kilopascal" }, "name": "Exhaust pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "3040"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_FUEL_T_V3", "path": "Fuel", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "3058"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_ALT_DUTY_V2", "path": "Engine", "fmt": { "len": 8, "max": 127.5, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Alternator duty cycle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "307A"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_EOT_V2", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "308C"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_EX_CAM_B1", "path": "Engine", "fmt": { "len": 8, "max": 63.5, "min": -64, "div": 2, "add": -64, "unit": "degrees" }, "name": "Exhaust valve timing, bank 1"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "30AC"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_EX_CAM_B2", "path": "Engine", "fmt": { "len": 8, "max": 63.5, "min": -64, "div": 2, "add": -64, "unit": "degrees" }, "name": "Exhaust valve timing, bank 2"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "30E6"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_RAD_T", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Radiator coolant temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "8820"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_MAP", "path": "Engine", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Manifold absolute pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "8861"}, "freq": 3600,
+  "signals": [
+    {"id": "NISSAN_OIL_DILUTION", "path": "Engine", "fmt": { "len": 16, "max": 100, "div": 650, "nullmax": 100.0015384615, "unit": "percent" }, "name": "Engine oil dilution"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "88C8"}, "freq": 30,
+  "signals": [
+    {"id": "NISSAN_DPF_SOOT", "path": "Emissions", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "scalar" }, "name": "Diesel particulate filter soot mass", "description": "In grams."}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "C020"}, "freq": 1,
+  "signals": [
+    {"id": "NISSAN_RAIL_P", "path": "Fuel", "fmt": { "len": 16, "max": 65535, "unit": "bars" }, "name": "Fuel rail pressure"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "din": "C0", "dout": "81", "dbg": true, "cmd": {"21": "01"}, "freq": 5,
   "signals": [
@@ -1126,6 +1218,10 @@
 { "hdr": "7E1", "rax": "7E9", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1223"}, "freq": 1,
   "signals": [
     {"id": "NISSAN_TCM_SEL_SOL_MON", "path": "Transmission", "fmt": { "len": 8, "max": 0.255, "div": 1000, "unit": "amps" }, "name": "Select solenoid monitor current"}
+  ]},
+{ "hdr": "7E1", "rax": "7E9", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "3048"}, "freq": 5,
+  "signals": [
+    {"id": "NISSAN_ATF_T_3048", "path": "Transmission", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "DA15", "rax": "15", "dbg": true, "cmd": {"22": "1207"}, "freq": 1,
   "signals": [
@@ -1409,7 +1505,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9005"}, "freq": 1,
   "signals": [
-    {"id": "NISSAN_OPEN_CIRCUIT_V", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Open circuit voltage"}
+    {"id": "NISSAN_OPEN_CIRCUIT_V", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Open circuit voltage"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9006"}, "freq": 1,
   "signals": [
