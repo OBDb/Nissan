@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {"id": "airbagCircuit", "name": "Airbag circuits", "path": "Airbags", "description": "The airbag system found a fault in one of its circuits. An airbag may not work as it should. Have the system checked soon if the airbag warning light is on. Causes can include a loose connector or damaged wiring. A faulty part or airbag control unit can also set these codes."},
+    {"id": "intelligentKey", "name": "Intelligent Key", "path": "Keys", "description": "These codes are about the system that recognizes the key. B2621 is about the antenna that finds the key inside the car. B26FC means a key was registered that doesn't match the car. Causes can include a faulty antenna, wiring or key. Registering the keys takes a diagnostic tool."},
+    {"id": "lowTirePressure", "name": "Low tire pressure", "path": "Tires", "description": "A tire pressure sensor reported low pressure. Check the pressure of all the tires and fill them to the recommended pressure. Have a tire that loses pressure again checked for a leak. A faulty sensor can also set these codes."},
+    {"id": "moduleCommunication", "name": "Module communication", "path": "Electrical", "description": "The car's modules share information over a network. These codes mean a module stopped getting messages it needs. Several modules can report the same fault at once. Causes can include damaged wiring or a faulty module. If U1000 appears with other codes, have it checked first."},
+    {"id": "moduleVoltage", "name": "Module power supply", "path": "Electrical", "description": "A module measured a supply voltage outside its normal range. Causes can include a weak battery, a blown fuse or damaged wiring. Have the battery and the wiring to the module checked."}
+  ],
+  "codes": [
+    {"code": "B1022", "name": "Passenger seat sensor not communicating", "group": "airbagCircuit"},
+    {"code": "B1129", "name": "Right side airbag circuit open", "group": "airbagCircuit"},
+    {"code": "B1134", "name": "Left side airbag circuit open", "group": "airbagCircuit"},
+    {"code": "B2099", "name": "Ignition relay stuck off", "path": "Electrical"},
+    {"code": "B2193", "name": "Body and engine computers not communicating", "group": "moduleCommunication"},
+    {"code": "B2562", "name": "Body control module voltage too low", "group": "moduleVoltage"},
+    {"code": "B2621", "name": "Center dash key antenna fault", "group": "intelligentKey"},
+    {"code": "B26FC", "name": "Mismatched key registered", "group": "intelligentKey"},
+    {"code": "C1109", "name": "ABS supply voltage out of range", "group": "moduleVoltage"},
+    {"code": "C1705", "name": "Front right tire pressure low", "group": "lowTirePressure"},
+    {"code": "C1707", "name": "Rear left tire pressure low", "group": "lowTirePressure"},
+    {"code": "P1722", "name": "Vehicle speed signal to transmission fault", "group": "moduleCommunication"},
+    {"code": "P1831", "name": "Stability control signal to AWD fault", "group": "moduleCommunication"},
+    {"code": "U1000", "name": "Network communication lost", "group": "moduleCommunication"}
+  ]
+}
